@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141826);--ink:light-dark(#161c2e,#f4f1e6);--title:light-dark(#485884,#9fb0e0);--muted:light-dark(#5b6170,#b9bdcc);--line:light-dark(#e6e6e6,#2c3247)}
+:root{color-scheme:light;--bg:light-dark(#ffffff,#141826);--ink:light-dark(#161c2e,#f4f1e6);--title:light-dark(#485884,#9fb0e0);--muted:light-dark(#5b6170,#b9bdcc);--line:light-dark(#e6e6e6,#2c3247)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
@@ -47,9 +47,10 @@ h1 i{font-style:italic}
 </main>
 
 <style>
-footer{flex:none;text-align:center;padding:18px 20px 26px;color:var(--muted);font-size:14px;font-weight:700}
-footer a{color:inherit}
+footer{flex:none;display:flex;justify-content:center;padding:18px 20px 28px}
+footer a{display:block;line-height:0}
+footer img{height:26px;width:auto;opacity:.9}
 </style>
-<footer>Made by <a href="https://endlessaccess.org/">Endless Access</a></footer>
+<footer><a href="https://endlessaccess.org/"><img src="https://endlessm.github.io/storystitcher/logos/ea-positive-horizontal.svg" alt="Endless Access" width="90" height="26"></a></footer>
 </body>
 </html>
