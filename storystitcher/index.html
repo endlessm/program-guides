@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Threadbare StoryStitcher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141826);--ink:light-dark(#161c2e,#f4f1e6);--title:light-dark(#485884,#9fb0e0);--muted:light-dark(#5b6170,#b9bdcc);--line:light-dark(#e6e6e6,#2c3247)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.weave{display:grid;grid-template-columns:repeat(5,1fr);height:8px;flex:none}
+main{flex:1;width:100%;max-width:560px;margin:0 auto;padding:clamp(32px,7vh,72px) 20px 32px;text-align:center}
+.spool{width:clamp(72px,16vw,96px);height:auto;image-rendering:pixelated}
+h1{font:600 clamp(34px,7vw,46px)/1.05 Fredoka,system-ui,sans-serif;color:var(--title);margin:14px 0 8px;text-wrap:balance}
+h1 i{font-style:italic}
+.sub{margin:0 0 32px;color:var(--muted);font-weight:700}
+</style>
+<div class="weave" aria-hidden="true"><span style="background:#4697ac"></span><span style="background:#43b566"></span><span style="background:#846ec1"></span><span style="background:#e76161"></span><span style="background:#e5d550"></span></div>
+<main>
+<img class="spool" src="data:image/png;base64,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" alt="" width="53" height="75">
+<h1><i>Threadbare</i> StoryStitcher</h1>
+<p class="sub">Everyone has a story. What’s yours?</p>
+
+<style>
+.doors{display:grid;gap:18px}
+.door{display:flex;align-items:center;gap:16px;text-align:left;text-decoration:none;border-radius:16px;padding:18px 22px;min-height:84px;background:var(--c);color:var(--fg);box-shadow:0 5px 0 var(--sh);transition:transform .12s,box-shadow .12s}
+.door:hover{filter:brightness(1.05)}
+.door:active{transform:translateY(3px);box-shadow:0 2px 0 var(--sh)}
+.door:focus-visible{outline:3px solid #e5d550;outline-offset:4px}
+.door b{flex:1;font:600 clamp(22px,5vw,26px)/1.15 Fredoka,system-ui,sans-serif}
+.door b i{font-style:italic}
+.door span{flex:none;font:700 26px Fredoka,system-ui,sans-serif}
+</style>
+<nav class="doors" aria-label="StoryStitcher">
+<a class="door" style="--c:#63a95a;--fg:#ffffff;--sh:#49815b" href="https://play.threadbare.game/"><b>Play <i>Threadbare</i></b><span aria-hidden="true">▶</span></a>
+<a class="door" style="--c:#4697ac;--fg:#ffffff;--sh:#2f6e80" href="https://endlessm.github.io/storystitcher/"><b>Create your own game</b><span aria-hidden="true">▶</span></a>
+<a class="door" style="--c:#846ec1;--fg:#ffffff;--sh:#5f4f94" href="https://endlessm.github.io/storystitcher/village.html"><b>See community games</b><span aria-hidden="true">▶</span></a>
+</nav>
+</main>
+
+<style>
+footer{flex:none;text-align:center;padding:18px 20px 26px;color:var(--muted);font-size:14px;font-weight:700}
+footer a{color:inherit}
+</style>
+<footer>Made by <a href="https://endlessaccess.org/">Endless Access</a></footer>
+</body>
+</html>
