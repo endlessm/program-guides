@@ -23,6 +23,8 @@
   .body{ padding:32px 40px 40px; }
   .step{ font-family:'Figtree'; font-weight:700; font-size:16px; letter-spacing:.06em; text-transform:uppercase; color:var(--dark); margin:0 0 14px; }
   .step .snum{ color:var(--orange); }
+  .prenote{ background:#FFF4EC; border:1.5px solid #FFD9BE; border-radius:14px; padding:14px 18px; margin:0 0 28px; font-size:15px; line-height:1.5; }
+  .prenote b{ color:#B84D00; }
   .pcode{ display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin:-6px 0 30px; }
   .pcode-pill{ display:inline-flex; flex-direction:column; align-items:center; background:#FFF4EC; color:#B84D00; border:1.5px solid #FF6B00; border-radius:999px; padding:10px 34px 12px; }
   .pcode-lbl{ font-family:'Inter'; font-size:12.5px; color:#7A4A2A; }
@@ -100,6 +102,7 @@
 <main class="wrap">
   <div class="card">
     <div class="body">
+      <p class="prenote" id="prenote"><b>Before you start:</b> make sure you've completed the Pre-Training Survey. You'll need it to get your certificate.</p>
       <p class="step" id="step1">Step 1 &middot; Select your program</p>
       
       <div class="progs" id="progs"></div>
@@ -116,7 +119,10 @@
 // more than one program never re-watches the Introduction, the Explore Wrap Up
 // (shared by both Explore programs) or Getting Support.
 
-const FINISH_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSe15FXcDnJlfwFEIBuhKi6GSFHjHwcgSLfuAp3pLkPap8k-Uw/viewform';
+// Step 3 opens the certificate card on the platform, not the survey itself: the post-training
+// survey must be opened from there so the platform knows who the facilitator is.
+const FINISH_URL = {en:'https://studio.endlessstudios.com/programs/4043817/?progTab=Topics&topic=5384261',
+                    es:'https://studio.endlessstudios.com/programs/5386716/?progTab=Temas&topic=5386742'};
 
 // One entry per video, in both languages (EN program 4043817 / ES program 5386716).
 const MOD = {
@@ -184,36 +190,38 @@ let LANG = (function(){
 const T = {
   en:{title:'Facilitator Training',
       lede:'Pick your program. Watch the Introduction once, complete your program’s videos and the reflections, then the Closing.',
+      prenote:'<b>Before you start:</b> make sure you’ve completed the Pre-Training Survey. You’ll need it to get your certificate.',
       step1:'<span class="snum">Step 1</span> &middot; Select your program',
       step2:'<span class="snum">Step 2</span> &middot; Work through your sections',
       reflectHint:'Each Reflect opens in a new tab - close that tab to come back here and keep your place.',
-      step3:'<span class="snum">Step 3</span> &middot; Let us know you finished',
+      step3:'<span class="snum">Step 3</span> &middot; Get your certificate',
       introName:'Introduction', wrapName:'Closing',
       sharedTag:'Shared · watch once',
       ofComplete:(d,n)=>d+' of '+n+' complete',
       watch:'Watch', rewatch:'Rewatch', reflect:'Reflect', markDone:'Mark complete',
       playlist:'Open the full playlist on YouTube ↗',
       finishH:'Done with your training?',
-      finishP:'Once you have watched the videos and completed each reflection, let us know and we will send your certificate.',
-      finishB:'Complete the form →',
+      finishP:'Once you have watched the videos and submitted your reflections, complete the Post-Training Survey to get your certificate.',
+      finishB:'Go to the survey →',
       previewLabel:p=>'<b>'+p+'</b> Preview Access Code:',
       copy:'Copy code', copied:'Copied!',
       previewHint:'Before you start Step 2, use this code to join the program preview. You’ll need access to its content for your reflections.',
       soonCore:'The Core: Threadbare training videos have not been created yet. They will appear here once they are ready.'},
   es:{title:'Facilitadores de Endless Access',
       lede:'Elige tu programa. Mira la Introducción una vez, completa los videos y las reflexiones, y luego el Cierre.',
+      prenote:'<b>Antes de empezar:</b> asegúrate de haber completado la Encuesta Inicial. La necesitarás para obtener tu certificado.',
       step1:'<span class="snum">Paso 1</span> &middot; Elige tu programa',
       step2:'<span class="snum">Paso 2</span> &middot; Avanza por tus secciones',
       reflectHint:'Cada Reflexiona se abre en una pestaña nueva - ciérrala para volver aquí y continuar donde quedaste.',
-      step3:'<span class="snum">Paso 3</span> &middot; Avísanos que terminaste',
+      step3:'<span class="snum">Paso 3</span> &middot; Obtén tu certificado',
       introName:'Introducción', wrapName:'Cierre',
       sharedTag:'Común · ver una vez',
       ofComplete:(d,n)=>d+' de '+n+' completados',
       watch:'Ver', rewatch:'Ver de nuevo', reflect:'Reflexiona', markDone:'Marcar como completado',
       playlist:'Abrir la lista completa en YouTube ↗',
       finishH:'¿Terminaste tu capacitación?',
-      finishP:'Cuando hayas visto los videos y completado cada reflexión, avísanos y te enviaremos tu certificado.',
-      finishB:'Completar el formulario →',
+      finishP:'Cuando hayas visto los videos y entregado tus reflexiones, completa la Encuesta Final para obtener tu certificado.',
+      finishB:'Ir a la encuesta →',
       previewLabel:p=>'Código de acceso a la vista previa de <b>'+p+'</b>:',
       copy:'Copiar código', copied:'¡Copiado!',
       previewHint:'Antes de empezar el Paso 2, usa este código para unirte a la vista previa del programa. Necesitarás acceder a su contenido para hacer tus reflexiones.',
@@ -342,7 +350,7 @@ function render(progKey){
   h += closingHTML(progKey);
   h += '<a class="pl-link" href="https://www.youtube.com/playlist?list='+PLAYLIST[LANG]+'" target="_blank" rel="noopener">'+t('playlist')+'</a>';
   h += '<p class="step">'+t('step3')+'</p>';
-  h += '<div class="finish"><h3>'+t('finishH')+'</h3><p>'+t('finishP')+'</p><a class="finish-btn" href="'+FINISH_URL+'" target="_blank" rel="noopener">'+t('finishB')+'</a></div>';
+  h += '<div class="finish"><h3>'+t('finishH')+'</h3><p>'+t('finishP')+'</p><a class="finish-btn" href="'+FINISH_URL[LANG]+'" target="_blank" rel="noopener">'+t('finishB')+'</a></div>';
   panel.innerHTML = h;
   var cb = panel.querySelector('.pcode-copy');
   if(cb) cb.onclick = function(){
@@ -394,6 +402,7 @@ function paintChrome(){
   root.setAttribute('data-lang',LANG); root.setAttribute('lang',LANG);
   document.getElementById('h-title').textContent=t('title');
   document.getElementById('h-lede').textContent=t('lede');
+  document.getElementById('prenote').innerHTML=t('prenote');
   document.getElementById('step1').innerHTML=t('step1');
   document.getElementById('lang-en').setAttribute('aria-pressed', LANG==='en'?'true':'false');
   document.getElementById('lang-es').setAttribute('aria-pressed', LANG==='es'?'true':'false');
